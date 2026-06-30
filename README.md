@@ -1,16 +1,65 @@
-# React + Vite
+# 🪐 GeoOrbit — 3D Geolocation & Spacetime Telemetry Suite
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+GeoOrbit is a high-fidelity, highly interactive React web application built for the **IEEE Computer Society Tasks**. It goes beyond simple location lookup to provide a complete geocentrical telemetry suite, offering side-by-side location comparisons, live weather sync, solar tracking angles, ISS orbital pass telemetry, and submarine internet cable route simulations.
 
-Currently, two official plugins are available:
+🔗 **Live Hosted URL**: [https://geoorbitdurga.netlify.app/](https://geoorbitdurga.netlify.app/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+✍️ **Developer**: Durga Prasad Mahapatra
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🚀 Key Features & Custom Engineering
 
-## Expanding the Oxlint configuration
+### 1. 🌍 Interactive 3D Satellite Globe
+* **High-Fidelity Satellite Texture**: Features a realistic, detailed equirectangular satellite texture map.
+* **3D Geocoordinate Projection**: Automatically projects Latitude/Longitude coordinates into Three.js Cartesian 3D coordinates, pinning the nodes and connecting them with a glowing, animated curve line.
+* **Interactive Controls**: Supports full orbit rotation, drag, and zoom capabilities.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+### 2. 🗺️ 2D Street Map Node Viewer
+* Integrates custom dark-themed `react-leaflet` mapping tiles.
+* Draws custom themed marker pins for both friends and links them with a vector route line.
+
+### 3. ☀️ Solar Position & Clocks (Chronology)
+* **Live Day.js time offsets**: Displays live clocks showing local time and difference offsets.
+* **Solar Altitude Zenith Tracking**: Uses local hours and longitudes to estimate the real-time Solar Zenith Angle, displaying dynamic astronomy status badges (like `☀️ Apex Day`, `🌅 Golden Hour`, `🌌 Twilight`, or `🌙 Deep Night`).
+
+### 4. 🛰️ ISS Orbital Pass Telemetry
+* Simulates and displays a live overpass countdown timer for the **International Space Station (ISS)** directly over both friends' skies.
+* Provides the altitude, velocity, and the look-angle vector (Elevation and Direction) in real-time.
+
+### 5. 🔌 Submarine Cable Traceroute Simulator
+* Connects network engineering with geography by running a simulated packet traceroute between the two IP addresses.
+* **Undersea Cables**: Automatically maps traffic across real transatlantic or transpacific submarine fiber cables (e.g. *TAT-14 Atlantic*, *Unity Pacific*) depending on geographical country codes.
+* Displays RTT latencies calculated relative to speed-of-light propagation in glass fiber.
+
+### 6. 🛡️ Robust Form Verification & Data Export
+* **Smart Validation**: Provides real-time tooltips checking both IPv4 and IPv6 formatting.
+* **Comparison Report**: Downloads detailed geodata, solar tracking, and space metrics as a neat text file summary.
+
+---
+
+## 🛠️ Technology Stack
+
+* **Framework**: React (Vite)
+* **3D Graphics**: Three.js / WebGL
+* **Maps**: Leaflet & React Leaflet
+* **Styling**: Tailwind CSS & Vanilla CSS
+* **Date & Time**: Day.js (with UTC & timezone plugins)
+* **Icons**: React Icons (Fi icons)
+
+---
+
+## 📦 Local Setup Instructions
+
+1. **Install Dependencies**:
+   ```bash
+   npm install
+   ```
+2. **Run Development Server**:
+   ```bash
+   npm run dev
+   ```
+3. **Compile Production Build**:
+   ```bash
+   npm run build
+   ```
