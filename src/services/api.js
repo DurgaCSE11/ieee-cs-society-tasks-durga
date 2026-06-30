@@ -53,7 +53,7 @@ export async function fetchUserIP() {
   }
 }
 
-// Geocode IP address via ip-api
+// Geocode IP address via ipwho.is (HTTPS and free)
 export async function fetchIPDetails(ip) {
   const cleanIP = ip.trim();
   
@@ -62,14 +62,35 @@ export async function fetchIPDetails(ip) {
   }
 
   try {
-    const url = `http://ip-api.com/json/${cleanIP}?fields=66842623&lang=en`;
+    const url = `https://ipwho.is/${cleanIP}`;
     const response = await axios.get(url);
     
-    if (response.data.status === 'fail') {
+    if (response.data.success === false) {
       throw new Error(response.data.message || 'Invalid IP address or geolocation failed.');
     }
     
-    return response.data;
+    const d = response.data;
+    
+    // Map ipwho.is structure to match the old ip-api.com structure exactly
+    // so no other components have to change!
+    return {
+      query: d.ip,
+      status: 'success',
+      city: d.city || 'Unknown',
+      regionName: d.region || '',
+      country: d.country || 'Unknown',
+      countryCode: d.country_code || '',
+      zip: d.postal || '',
+      lat: d.latitude,
+      lon: d.longitude,
+      timezone: d.timezone?.id || 'UTC',
+      isp: d.connection?.isp || 'Unknown',
+      org: d.connection?.org || '',
+      as: d.connection?.asn ? `AS${d.connection.asn}` : '',
+      proxy: d.security?.proxy || d.security?.vpn || false,
+      hosting: d.security?.hosting || false,
+      mobile: d.security?.anonymous || false
+    };
   } catch (error) {
     console.error(`Error geolocating IP ${cleanIP}:`, error);
     throw new Error(error.message || `Failed to fetch geolocation for IP ${cleanIP}.`);
